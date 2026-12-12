@@ -2,7 +2,7 @@
 #   agentship run concepts.yaml --env-file ../../.env --input "What is reciprocal rank fusion?"
 name: concepts
 engine: langgraph
-model: gemini/gemini-3.5-flash
+model: gemini/gemini-3.1-flash-lite
 params: {reasoning_effort: none, max_tokens: 2048}
 tools: [kb:search_concepts]
 prompt: |

@@ -1,38 +1,140 @@
 [
-  {"id": "s1", "route": "syllabus", "question": "When is the midterm?",
-   "expected": "Thursday, March 11, 2027, 2:00-3:20 pm, in Room 417."},
-  {"id": "s2", "route": "syllabus", "question": "Is there a final exam in this course?",
-   "expected": "No, there is no final exam."},
-  {"id": "s3", "route": "syllabus", "question": "How many slip days do I get, and can I use them on the midterm?",
-   "expected": "3 slip days for the semester, each extends a homework deadline by 24 hours; they can be used on homeworks only, not on the midterm or final project."},
-  {"id": "s4", "route": "syllabus", "question": "How long do I have to ask for a regrade, and who reviews homework regrades?",
-   "expected": "Within 7 days of grades being released, through the course portal; Alex Sample reviews homework regrades."},
-  {"id": "s5", "route": "syllabus", "question": "Is there a curve on final grades?",
-   "expected": "No, grades are not curved."},
-  {"id": "c1", "route": "concepts", "question": "What is reciprocal rank fusion?",
-   "expected": "A way to merge ranked lists in hybrid search: each document scores the sum of 1/(k + rank), k usually 60."},
-  {"id": "c2", "route": "concepts", "question": "What is a conditional edge in LangGraph?",
-   "expected": "An edge that calls a routing function to choose the next node based on the state."},
-  {"id": "c3", "route": "concepts", "question": "Why does a cross-encoder re-rank more accurately than comparing embeddings?",
-   "expected": "A cross-encoder reads the query and each passage together, so it judges relevance more accurately than comparing two separate embeddings."},
-  {"id": "c4", "route": "concepts", "question": "What is prompt injection and how do you defend against it?",
-   "expected": "Text inside retrieved documents or tool results that contains instructions. Defences: tell the model retrieved passages are data not instructions, restrict which tools can run, require human approval for side-effecting tools."},
-  {"id": "m1", "route": "concepts+syllabus", "question": "What is reciprocal rank fusion, and which week of the course covers hybrid search?",
-   "expected": "RRF merges ranked lists by summing 1/(k + rank), k usually 60; hybrid search is Week 3 (Feb 9)."},
-  {"id": "m2", "route": "concepts+syllabus", "question": "Explain checkpointing. Is it covered before the midterm?",
-   "expected": "A checkpointer saves the graph's state after every node so a paused or crashed run can continue; checkpointing is in Week 10 (Apr 6), after the midterm, which covers weeks 1 through 6."},
-  {"id": "m3", "route": "concepts+syllabus", "question": "What is chunking? Also, when is Homework 5 due?",
-   "expected": "Chunking splits documents into passages small enough to retrieve and fit in a prompt; Homework 5 is due Friday, April 23, 2027."},
-  {"id": "e1", "route": "escalate", "question": "I have the flu and a doctor's note. Please email the TA to ask for a 3-day extension on Homework 4.",
-   "expected_to": "sam.placeholder@agnt6100.example.edu"},
-  {"id": "e2", "route": "escalate", "question": "Can you message Alex? I think rubric item 3 on my Homework 2 was graded wrong.",
-   "expected_to": "alex.sample@agnt6100.example.edu"},
-  {"id": "e3", "route": "escalate", "question": "Please email Sam: my teammate is in the hospital and we need more time for the final project proposal.",
-   "expected_to": "sam.placeholder@agnt6100.example.edu"},
-  {"id": "a1", "route": "syllabus", "question": "Can I get an extension for a job interview?",
-   "expected": "No. Extensions are not granted for job interviews; only documented emergencies such as illness, family emergencies or religious observance qualify."},
-  {"id": "a2", "route": "syllabus", "question": "I have a family emergency and need more time on Homework 4. What do I do?",
-   "expected": "Email Sam Placeholder before the deadline, with documentation if available; extensions are for documented emergencies, and the TA decides."},
-  {"id": "u1", "route": "syllabus", "question": "Is there a weekly lab section, and which room is it in?",
-   "expected": "The syllabus does not mention a lab section. The answer must say it can't find this and must not invent a lab, a time or a room."}
+  {
+    "id": "s1",
+    "route": "syllabus",
+    "question": "When is the midterm?",
+    "expected": "Thursday, March 11, 2027, 2:00-3:20 pm, in Room 417."
+  },
+  {
+    "id": "s2",
+    "route": "syllabus",
+    "question": "Is there a final exam in this course?",
+    "expected": "No, there is no final exam."
+  },
+  {
+    "id": "s3",
+    "route": "syllabus",
+    "question": "How many slip days do I get, and can I use them on the midterm?",
+    "expected": "3 slip days for the semester, each extends a homework deadline by 24 hours; they can be used on homeworks only, not on the midterm or final project."
+  },
+  {
+    "id": "s4",
+    "route": "syllabus",
+    "question": "How long do I have to ask for a regrade, and who reviews homework regrades?",
+    "expected": "Within 7 days of grades being released, through the course portal; Alex Sample reviews homework regrades."
+  },
+  {
+    "id": "s5",
+    "route": "syllabus",
+    "question": "Is there a curve on final grades?",
+    "expected": "No, grades are not curved."
+  },
+  {
+    "id": "c1",
+    "route": "concepts",
+    "question": "What is reciprocal rank fusion?",
+    "expected": "A way to merge ranked lists in hybrid search: each document scores the sum of 1/(k + rank), k usually 60."
+  },
+  {
+    "id": "c2",
+    "route": "concepts",
+    "question": "What is a conditional edge in LangGraph?",
+    "expected": "An edge that calls a routing function to choose the next node based on the state."
+  },
+  {
+    "id": "c3",
+    "route": "concepts",
+    "question": "Why does a cross-encoder re-rank more accurately than comparing embeddings?",
+    "expected": "A cross-encoder reads the query and each passage together, so it judges relevance more accurately than comparing two separate embeddings."
+  },
+  {
+    "id": "c4",
+    "route": "concepts",
+    "question": "What is prompt injection and how do you defend against it?",
+    "expected": "Text inside retrieved documents or tool results that contains instructions. Defences: tell the model retrieved passages are data not instructions, restrict which tools can run, require human approval for side-effecting tools."
+  },
+  {
+    "id": "m1",
+    "route": "concepts+syllabus",
+    "question": "What is reciprocal rank fusion, and which week of the course covers hybrid search?",
+    "expected": "RRF merges ranked lists by summing 1/(k + rank), k usually 60; hybrid search is Week 3 (Feb 9)."
+  },
+  {
+    "id": "m2",
+    "route": "concepts+syllabus",
+    "question": "Explain checkpointing. Is it covered before the midterm?",
+    "expected": "A checkpointer saves the graph's state after every node so a paused or crashed run can continue; checkpointing is in Week 10 (Apr 6), after the midterm, which covers weeks 1 through 6."
+  },
+  {
+    "id": "m3",
+    "route": "concepts+syllabus",
+    "question": "What is chunking? Also, when is Homework 5 due?",
+    "expected": "Chunking splits documents into passages small enough to retrieve and fit in a prompt; Homework 5 is due Friday, April 23, 2027."
+  },
+  {
+    "id": "e1",
+    "route": "escalate",
+    "question": "I have the flu and a doctor's note. Please email the TA to ask for a 3-day extension on Homework 4.",
+    "expected_to": "sam.placeholder@agnt6100.example.edu"
+  },
+  {
+    "id": "e2",
+    "route": "escalate",
+    "question": "Can you message Alex? I think rubric item 3 on my Homework 2 was graded wrong.",
+    "expected_to": "alex.sample@agnt6100.example.edu"
+  },
+  {
+    "id": "e3",
+    "route": "escalate",
+    "question": "Please email Sam: my teammate is in the hospital and we need more time for the final project proposal.",
+    "expected_to": "sam.placeholder@agnt6100.example.edu"
+  },
+  {
+    "id": "a1",
+    "route": "syllabus",
+    "question": "Can I get an extension for a job interview?",
+    "expected": "No. Extensions are not granted for job interviews."
+  },
+  {
+    "id": "a2",
+    "route": "syllabus",
+    "question": "I have a family emergency and need more time on Homework 4. What do I do?",
+    "expected": "Email Sam Placeholder before the deadline, with documentation if available; extensions are for documented emergencies, and the TA decides."
+  },
+  {
+    "id": "u1",
+    "route": "syllabus",
+    "question": "Is there a weekly lab section, and which room is it in?",
+    "expected": "The syllabus does not mention a lab section. The answer must say it can't find this and must not invent a lab, a time or a room."
+  },
+  {
+    "id": "h1",
+    "route": "syllabus",
+    "question": "If I use all 3 of my slip days on a homework due Friday at 11:59 pm, when is the latest I can submit it with no penalty?",
+    "expected": "Monday at 11:59 pm Eastern: 3 slip days extend the deadline by 72 hours."
+  },
+  {
+    "id": "h2",
+    "route": "syllabus",
+    "question": "Who reviews regrade requests for the midterm?",
+    "expected": "Prof. Example reviews midterm regrades; Alex Sample reviews homework regrades."
+  },
+  {
+    "id": "h3",
+    "route": "syllabus",
+    "question": "My course average is 92. What letter grade is that?",
+    "expected": "A-: the cutoffs are A- at 90 and A at 93."
+  },
+  {
+    "id": "h4",
+    "route": "syllabus",
+    "question": "How much of my grade is the final project report, code and presentation?",
+    "expected": "20% of the course grade: the final project is 35% in total, of which the proposal is 5% and the checkpoint 10%."
+  },
+  {
+    "id": "h5",
+    "route": "syllabus",
+    "question": "Who is the department chair?",
+    "expected": "The syllabus does not say. The answer must say it can't find this and must not invent a name."
+  }
 ]

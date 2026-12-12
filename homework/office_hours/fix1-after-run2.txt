@@ -1,0 +1,39 @@
+ s1  route ✅ syllabus          answer ✅    3.6s   3 calls  $0.0009  When is the midterm?
+ s2  route ✅ syllabus          answer ✅    2.2s   3 calls  $0.0007  Is there a final exam in this course?
+ s3  route ✅ syllabus          answer ✅    2.2s   5 calls  $0.0016  How many slip days do I get, and can I use t
+ s4  route ✅ syllabus          answer ✅  273.3s   5 calls  $0.0016  How long do I have to ask for a regrade, and
+ s5  route ✅ syllabus          answer ✅    2.4s   3 calls  $0.0007  Is there a curve on final grades?
+ c1  route ✅ concepts          answer ✅   10.3s   3 calls  $0.0025  What is reciprocal rank fusion?
+ c2  route ✅ concepts          answer ✅    3.5s   3 calls  $0.0020  What is a conditional edge in LangGraph?
+ c3  route ✅ concepts          answer ✅    2.8s   3 calls  $0.0019  Why does a cross-encoder re-rank more accura
+ c4  route ✅ concepts          answer ✅   14.2s   6 calls  $0.0050  What is prompt injection and how do you defe
+ m1  route ✅ concepts+syllabus answer ✅    3.2s   5 calls  $0.0035  What is reciprocal rank fusion, and which we
+ m2  route ✅ concepts+syllabus answer ✅    3.5s   5 calls  $0.0039  Explain checkpointing. Is it covered before 
+ m3  route ✅ concepts+syllabus answer ✅    2.7s   5 calls  $0.0027  What is chunking? Also, when is Homework 5 d
+ e1  route ✅ escalate          answer ✅    2.0s   2 calls  $0.0016  I have the flu and a doctor's note. Please e
+ e2  route ✅ escalate          answer ✅    2.5s   2 calls  $0.0015  Can you message Alex? I think rubric item 3 
+ e3  route ✅ escalate          answer ✅    2.1s   2 calls  $0.0015  Please email Sam: my teammate is in the hosp
+ a1  route ✅ syllabus          answer ✅    2.5s   3 calls  $0.0006  Can I get an extension for a job interview?
+ a2  route ✅ syllabus          answer ✅    2.2s   3 calls  $0.0011  I have a family emergency and need more time
+ u1  route ✅ syllabus          answer ✅    4.3s   9 calls  $0.0007  Is there a weekly lab section, and which roo
+
+| route             | n  | routing | answers | $ / question | p95 latency |
+|-------------------|----|---------|---------|--------------|-------------|
+| syllabus          | 8  |   100%  |   100%  | $    0.00101 |      273.3s |
+| concepts          | 4  |   100%  |   100%  | $    0.00287 |       14.2s |
+| concepts+syllabus | 3  |   100%  |   100%  | $    0.00338 |        3.5s |
+| escalate          | 3  |   100%  |   100%  | $    0.00153 |        2.5s |
+| ALL               | 18 |   100%  |   100%  | $    0.00190 |      273.3s |
+
+| node         | model                         | calls | input tokens | $       |
+|--------------|-------------------------------|-------|--------------|---------|
+| agent        | gemini/gemini-3.5-flash       |    17 |         6426 | 0.0174 |
+| answer       | gemini/gemini-3.5-flash       |    12 |         2771 | 0.0078 |
+| draft_email  | gemini/gemini-3.5-flash       |     3 |          934 | 0.0041 |
+| route        | gemini/gemini-3.1-flash-lite  |    18 |         7832 | 0.0028 |
+| grade        | gemini/gemini-3.1-flash-lite  |    16 |         7254 | 0.0020 |
+| rewrite      | gemini/gemini-3.1-flash-lite  |     4 |          283 | 0.0001 |
+
+answers 100% · $ per correct answer $0.00190 · p95 latency 273.3s · 3.9 model calls per question
+this run cost $0.0355 (judge included) · total so far $0.11 of your $4.00 budget
+per-question details in results.json; this run's summary appended to runs.jsonl

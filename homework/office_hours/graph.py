@@ -59,12 +59,12 @@ LOCAL_API_BASE = os.environ.get("LOCAL_API_BASE", "http://localhost:11434")
 #: The router reads these. A vague or overlapping description is the #1 cause of misrouting.
 #: TODO (Step 6): after your first evaluation, sharpen these if questions land on the wrong route.
 ROUTES = {
-    "syllabus": "facts about this course: dates, deadlines, grading, policies, office hours, staff",
+    "syllabus": "questions about this course: dates, deadlines, grading, policies (including late work and extension rules, and how to request one), office hours, staff",
     "concepts": "explaining a course topic or technical idea, such as RAG, embeddings or LangGraph",
-    "escalate": "the student needs a TA or the professor to do something for them",
+    "escalate": "ONLY when the student explicitly asks you to contact a person on their behalf (e.g. 'email the TA', 'ask Sam', 'tell Alex'). A question about what a policy says, or how to request something, is NOT escalate.",
 }
 DEFAULT_ROUTE = "syllabus"
-SPECIALISTS = {"syllabus", "concepts"}  # the routes that can run side by side
+SPECIALISTS = {"syllabus", "concepts"}
 
 #: Worked examples for the router, showing how a message splits into parts.
 #: TODO (Step 6): examples are the cheapest fix for questions that sit between two routes.
@@ -72,7 +72,9 @@ EXAMPLES = """\
 "How does a cross-encoder re-ranker work?" -> [concepts "How does a cross-encoder re-ranker work?"]
 "Explain checkpointing. Is it covered before the midterm?" -> [concepts "Explain checkpointing.",
     syllabus "Is checkpointing covered in the weeks before the midterm?"]
-"Please ask the TA for an extension on Homework 3, I broke my arm." -> [escalate (the whole message)]"""
+"Please ask the TA for an extension on Homework 3, I broke my arm." -> [escalate (the whole message)]
+"Are extensions allowed if I'm traveling for a conference?" -> [syllabus "Are extensions allowed for travel?"]
+"I'm sick and need more time on a homework. What is the process?" -> [syllabus "What is the process to request an extension when sick?"]"""
 
 MAX_PARTS = 3    # parts per message, so one message can't fan out into a bill
 MAX_RETRIES = 2  # query rewrites per question before giving up
@@ -272,10 +274,17 @@ def build_office_hours_graph(model, tools, models: dict | None = None, concepts_
     # -------- concepts: hand off to the YAML-declared AgentShip agent
     async def concepts(state: dict) -> dict:
         nonlocal concepts_agent
-        if concepts_agent is None:  # built once, on first use
-            from agentship import build_agent as build_yaml_agent  # not this file's build_agent()
-            concepts_agent = build_yaml_agent(str(HERE / "concepts.yaml"))
-        result = await concepts_agent.run(state["question"])
+        for attempt in (1, 2):
+            if concepts_agent is None:  # built on first use, and rebuilt after a dropped connection
+                from agentship import build_agent as build_yaml_agent  # not this file's build_agent()
+                concepts_agent = build_yaml_agent(str(HERE / "concepts.yaml"))
+            try:
+                result = await concepts_agent.run(state["question"])
+                break
+            except Exception as exc:
+                if attempt == 2 or "connection" not in str(exc).lower():
+                    raise
+                concepts_agent = None  # one retry with a fresh agent
         return {"drafts": [{"question": state["question"], "text": str(result.output)}]}
 
     # -------- merge: one reply from the parts, in the order the student asked them

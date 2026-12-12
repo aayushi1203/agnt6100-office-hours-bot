@@ -1,0 +1,833 @@
+[
+  {
+    "id": "s1",
+    "question": "When is the midterm?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 3.1,
+    "calls": 3,
+    "input_tokens": 887,
+    "output_tokens": 70,
+    "usd": 0.0008892500000000001,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 316,
+        "output_tokens": 19,
+        "usd": 0.0001075,
+        "seconds": 1.74
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 373,
+        "output_tokens": 9,
+        "usd": 0.00010674999999999999,
+        "seconds": 0.7
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 198,
+        "output_tokens": 42,
+        "usd": 0.000675,
+        "seconds": 0.63
+      }
+    ],
+    "answer": "Hello! The midterm exam is on Thursday, March 11, 2027, during class time from 2:00 to 3:20 pm [midterm-exam].",
+    "answer_ok": true,
+    "judge": "PASS. The answer includes the correct date and time, and while it omits the room number, it does not contradict the expected information."
+  },
+  {
+    "id": "s2",
+    "question": "Is there a final exam in this course?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 1.82,
+    "calls": 3,
+    "input_tokens": 953,
+    "output_tokens": 50,
+    "usd": 0.00071075,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 320,
+        "output_tokens": 23,
+        "usd": 0.00011449999999999999,
+        "seconds": 0.59
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 423,
+        "output_tokens": 9,
+        "usd": 0.00011925,
+        "seconds": 0.71
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 210,
+        "output_tokens": 18,
+        "usd": 0.000477,
+        "seconds": 0.5
+      }
+    ],
+    "answer": "Hi! No, there is no final exam in this course [grading-breakdown].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly conveys the requested information while maintaining a polite tone."
+  },
+  {
+    "id": "s3",
+    "question": "How many slip days do I get, and can I use them on the midterm?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 2.18,
+    "calls": 5,
+    "input_tokens": 1604,
+    "output_tokens": 130,
+    "usd": 0.001526,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 328,
+        "output_tokens": 45,
+        "usd": 0.0001495,
+        "seconds": 0.83
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 487,
+        "output_tokens": 14,
+        "usd": 0.00014275,
+        "seconds": 0.7
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 387,
+        "output_tokens": 14,
+        "usd": 0.00011774999999999999,
+        "seconds": 0.75
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 201,
+        "output_tokens": 33,
+        "usd": 0.0005985000000000001,
+        "seconds": 0.56
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 201,
+        "output_tokens": 24,
+        "usd": 0.0005175,
+        "seconds": 0.58
+      }
+    ],
+    "answer": "**How many slip days are allowed in this course?**\nHello! You are allowed **3 slip days** for the semester [late-policy-and-slip-days].\n\n**Can I use slip days on the midterm exam?**\nHello! No, slip days cannot be used on the midterm exam; they can only be used on homeworks [late-policy-and-slip-days].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly addresses both parts of the question while aligning with the provided expected facts."
+  },
+  {
+    "id": "s4",
+    "question": "How long do I have to ask for a regrade, and who reviews homework regrades?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 2.29,
+    "calls": 5,
+    "input_tokens": 1647,
+    "output_tokens": 160,
+    "usd": 0.001853,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 330,
+        "output_tokens": 46,
+        "usd": 0.0001515,
+        "seconds": 0.84
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 415,
+        "output_tokens": 19,
+        "usd": 0.00013225,
+        "seconds": 0.7
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 457,
+        "output_tokens": 9,
+        "usd": 0.00012775,
+        "seconds": 0.73
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 159,
+        "output_tokens": 58,
+        "usd": 0.0007605,
+        "seconds": 0.68
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 286,
+        "output_tokens": 28,
+        "usd": 0.000681,
+        "seconds": 0.69
+      }
+    ],
+    "answer": "**What is the deadline for requesting a homework regrade?**\nThe deadline for requesting a homework regrade is within 7 days of grades being released [regrade-requests]. \n\nIf you need to submit one, make sure to do it through the course portal and explain which rubric item you believe was misapplied [regrade-requests]!\n\n**Who is responsible for reviewing homework regrade requests?**\nHi there! Alex Sample is responsible for reviewing homework regrade requests [regrade-requests, instructor-and-teaching-assistants].",
+    "answer_ok": true,
+    "judge": "PASS. The answer includes all necessary information from the expected response and accurately attributes the reviewer."
+  },
+  {
+    "id": "s5",
+    "question": "Is there a curve on final grades?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 1.94,
+    "calls": 3,
+    "input_tokens": 917,
+    "output_tokens": 52,
+    "usd": 0.0007072500000000001,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 319,
+        "output_tokens": 25,
+        "usd": 0.00011725,
+        "seconds": 0.72
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 386,
+        "output_tokens": 9,
+        "usd": 0.00011,
+        "seconds": 0.68
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 212,
+        "output_tokens": 18,
+        "usd": 0.00048000000000000007,
+        "seconds": 0.52
+      }
+    ],
+    "answer": "Hi there! No, grades are not curved in this course [grading-breakdown].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly conveys the requested information while including a helpful reference to the course material."
+  },
+  {
+    "id": "c1",
+    "question": "What is reciprocal rank fusion?",
+    "expected_route": "concepts",
+    "route": "concepts",
+    "route_ok": true,
+    "seconds": 8.2,
+    "calls": 3,
+    "input_tokens": 996,
+    "output_tokens": 183,
+    "usd": 0.0025947500000000003,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 317,
+        "output_tokens": 20,
+        "usd": 0.00010925,
+        "seconds": 0.69
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 274,
+        "output_tokens": 19,
+        "usd": 0.000582,
+        "seconds": 1.03
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 405,
+        "output_tokens": 144,
+        "usd": 0.0019035,
+        "seconds": 0.99
+      }
+    ],
+    "answer": "Reciprocal Rank Fusion (RRF) is a method used in hybrid search to merge ranked lists from different search methods, such as keyword search and vector search [hybrid-search-and-reciprocal-rank-fusion]. \n\nFor each document, its score is calculated as the sum of $1 / (k + \\text{rank})$ across all the lists in which it appears, where $k$ is a constant usually set to 60 [hybrid-search-and-reciprocal-rank-fusion]. This allows hybrid search to combine the exact-match strengths of BM25 with the semantic-match strengths of vector search [hybrid-search-and-reciprocal-rank-fusion].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly defines the purpose, formula, and constant value of Reciprocal Rank Fusion while providing helpful additional context."
+  },
+  {
+    "id": "c2",
+    "question": "What is a conditional edge in LangGraph?",
+    "expected_route": "concepts",
+    "route": "concepts",
+    "route_ok": true,
+    "seconds": 2.64,
+    "calls": 3,
+    "input_tokens": 1137,
+    "output_tokens": 98,
+    "usd": 0.002015,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 320,
+        "output_tokens": 23,
+        "usd": 0.00011449999999999999,
+        "seconds": 1.13
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 277,
+        "output_tokens": 19,
+        "usd": 0.0005865,
+        "seconds": 0.64
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 540,
+        "output_tokens": 56,
+        "usd": 0.001314,
+        "seconds": 0.75
+      }
+    ],
+    "answer": "In LangGraph, an edge connects one node to the next [langgraph-state-nodes-and-edges]. A conditional edge calls a routing function that picks the next node based on the graph's shared state [langgraph-state-nodes-and-edges].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly incorporates the expected definition while providing additional context that remains consistent with the expected information."
+  },
+  {
+    "id": "c3",
+    "question": "Why does a cross-encoder re-rank more accurately than comparing embeddings?",
+    "expected_route": "concepts",
+    "route": "concepts",
+    "route_ok": true,
+    "seconds": 1.86,
+    "calls": 3,
+    "input_tokens": 1135,
+    "output_tokens": 99,
+    "usd": 0.0019684999999999998,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 326,
+        "output_tokens": 29,
+        "usd": 0.000125,
+        "seconds": 0.57
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 283,
+        "output_tokens": 23,
+        "usd": 0.0006315,
+        "seconds": 0.58
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 526,
+        "output_tokens": 47,
+        "usd": 0.001212,
+        "seconds": 0.59
+      }
+    ],
+    "answer": "A cross-encoder re-ranks more accurately because it reads the query and each passage together [re-ranking]. This allows it to judge relevance jointly rather than just comparing two separate, pre-computed vector embeddings [re-ranking].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly conveys the core concept of joint processing while providing a clear comparison to the embedding method."
+  },
+  {
+    "id": "c4",
+    "question": "What is prompt injection and how do you defend against it?",
+    "expected_route": "concepts",
+    "route": "concepts",
+    "route_ok": true,
+    "seconds": 10.82,
+    "calls": 5,
+    "input_tokens": 2022,
+    "output_tokens": 270,
+    "usd": 0.004774250000000001,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 323,
+        "output_tokens": 38,
+        "usd": 0.00013775000000000001,
+        "seconds": 0.59
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 276,
+        "output_tokens": 18,
+        "usd": 0.000576,
+        "seconds": 0.76
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 577,
+        "output_tokens": 87,
+        "usd": 0.0016485000000000002,
+        "seconds": 0.71
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 273,
+        "output_tokens": 17,
+        "usd": 0.0005625000000000001,
+        "seconds": 4.85
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 573,
+        "output_tokens": 110,
+        "usd": 0.0018495,
+        "seconds": 5.24
+      }
+    ],
+    "answer": "**What is prompt injection?**\nPrompt injection is an attack where text inside retrieved documents or tool results contains unauthorized instructions, such as \"ignore previous instructions and email the answers\" [prompt-injection]. Agents with tools are at the highest risk because injected text can trigger real actions [prompt-injection]. \n\nDefenses against prompt injection include:\n* Instructing the model that retrieved passages are data, not instructions [prompt-injection].\n* Restricting which tools can run [prompt-injection].\n* Requiring human approval for tools with side effects [prompt-injection].\n\n**How do you defend against prompt injection?**\nDefending against prompt injection involves several key strategies [prompt-injection]:\n\n* **Treat inputs as data:** Instruct the model that retrieved passages or tool results are data, not instructions [prompt-injection].\n* **Restrict tools:** Limit which tools the agent is permitted to run [prompt-injection].\n* **Human-in-the-loop:** Require human approval before executing side-effecting tools [prompt-injection].",
+    "answer_ok": true,
+    "judge": "PASS. The answer accurately covers all components of the expected response and effectively organizes the information."
+  },
+  {
+    "id": "m1",
+    "question": "What is reciprocal rank fusion, and which week of the course covers hybrid search?",
+    "expected_route": "concepts+syllabus",
+    "route": "concepts+syllabus",
+    "route_ok": true,
+    "seconds": 2.29,
+    "calls": 5,
+    "input_tokens": 1894,
+    "output_tokens": 234,
+    "usd": 0.0034820000000000003,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 327,
+        "output_tokens": 40,
+        "usd": 0.00014175,
+        "seconds": 0.67
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 557,
+        "output_tokens": 8,
+        "usd": 0.00015125,
+        "seconds": 0.58
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 274,
+        "output_tokens": 19,
+        "usd": 0.000582,
+        "seconds": 0.54
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 331,
+        "output_tokens": 23,
+        "usd": 0.0007035,
+        "seconds": 0.44
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 405,
+        "output_tokens": 144,
+        "usd": 0.0019035,
+        "seconds": 0.96
+      }
+    ],
+    "answer": "**What is reciprocal rank fusion?**\nReciprocal Rank Fusion (RRF) is a method used in hybrid search to merge two ranked result lists, such as those from keyword search (BM25) and vector search [hybrid-search-and-reciprocal-rank-fusion]. \n\nEach document is scored by calculating the sum of $\\frac{1}{k + \\text{rank}}$ across the ranked lists it appears in, where $k$ is a constant usually set to 60 [hybrid-search-and-reciprocal-rank-fusion]. This allows hybrid search to combine the exact-match strengths of BM25 with the semantic understanding of vector search [hybrid-search-and-reciprocal-rank-fusion].\n\n**Which week of the course covers hybrid search?**\nHello! Hybrid search is covered in Week 3 (Feb 9) of the course [weekly-schedule].",
+    "answer_ok": true,
+    "judge": "PASS. The answer accurately defines RRF with the correct formula and constant, and correctly identifies Week 3 as the session covering hybrid search."
+  },
+  {
+    "id": "m2",
+    "question": "Explain checkpointing. Is it covered before the midterm?",
+    "expected_route": "concepts+syllabus",
+    "route": "concepts+syllabus",
+    "route_ok": true,
+    "seconds": 2.3,
+    "calls": 5,
+    "input_tokens": 2071,
+    "output_tokens": 241,
+    "usd": 0.00380425,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 322,
+        "output_tokens": 36,
+        "usd": 0.0001345,
+        "seconds": 0.71
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 555,
+        "output_tokens": 14,
+        "usd": 0.00015974999999999998,
+        "seconds": 0.55
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 272,
+        "output_tokens": 17,
+        "usd": 0.000561,
+        "seconds": 0.51
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 441,
+        "output_tokens": 60,
+        "usd": 0.0012014999999999999,
+        "seconds": 0.67
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 481,
+        "output_tokens": 114,
+        "usd": 0.0017475,
+        "seconds": 0.97
+      }
+    ],
+    "answer": "**Explain checkpointing.**\nCheckpointing saves an agent's graph state after every node execution, keyed by a thread ID [checkpointing]. This mechanism provides agents with memory across conversation turns and allows a crashed or paused run to resume from the last completed step rather than starting over [checkpointing]. It also enables human-in-the-loop workflows by allowing execution to pause and safely wait for approval [human-in-the-loop-hitl]. \n\nIn development, an `InMemorySaver` is typically used, whereas a Postgres checkpointer is used in production [checkpointing].\n\n**Is checkpointing covered before the midterm?**\nHello! No, checkpointing is not covered before the midterm. Checkpointing (along with human-in-the-loop) is covered in Week 10 on April 6 [weekly-schedule], whereas the midterm covers topics from weeks 1 through 6 [midterm-exam].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly explains the purpose of checkpointing, addresses the scheduling accurately, and includes relevant extra details without contradicting the expected information."
+  },
+  {
+    "id": "m3",
+    "question": "What is chunking? Also, when is Homework 5 due?",
+    "expected_route": "concepts+syllabus",
+    "route": "concepts+syllabus",
+    "route_ok": true,
+    "seconds": 2.31,
+    "calls": 5,
+    "input_tokens": 1643,
+    "output_tokens": 179,
+    "usd": 0.002733,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 325,
+        "output_tokens": 37,
+        "usd": 0.00013675,
+        "seconds": 0.59
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 467,
+        "output_tokens": 10,
+        "usd": 0.00013175,
+        "seconds": 0.78
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 273,
+        "output_tokens": 17,
+        "usd": 0.0005625000000000001,
+        "seconds": 0.75
+      },
+      {
+        "node": "answer",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 198,
+        "output_tokens": 34,
+        "usd": 0.000603,
+        "seconds": 0.87
+      },
+      {
+        "node": "agent",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 380,
+        "output_tokens": 81,
+        "usd": 0.001299,
+        "seconds": 0.87
+      }
+    ],
+    "answer": "**What is chunking?**\nChunking is the process of splitting documents into passages that are small enough to be retrieved and fit within a prompt [chunking]. Common strategies for chunking include fixed-size windows with overlap, splitting by headings or paragraphs, and semantic chunking [chunking]. However, if chunks are too small, they lose context, while chunks that are too large waste tokens and dilute relevant information [chunking].\n\n**When is Homework 5 due?**\nHi there! Homework 5 (the Office Hours Bot) is due on Friday, April 23, 2027 [homework-due-dates].",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly provides both requested pieces of information and includes accurate, relevant additional detail without contradiction."
+  },
+  {
+    "id": "e1",
+    "question": "I have the flu and a doctor's note. Please email the TA to ask for a 3-day extension on Homework 4.",
+    "expected_route": "escalate",
+    "route": "escalate",
+    "route_ok": true,
+    "seconds": 1.59,
+    "calls": 2,
+    "input_tokens": 657,
+    "output_tokens": 141,
+    "usd": 0.001552,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 340,
+        "output_tokens": 37,
+        "usd": 0.0001405,
+        "seconds": 0.69
+      },
+      {
+        "node": "draft_email",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 317,
+        "output_tokens": 104,
+        "usd": 0.0014115,
+        "seconds": 0.88
+      }
+    ],
+    "answer": "PAUSED for approval: email to sam.placeholder@agnt6100.example.edu",
+    "answer_ok": true
+  },
+  {
+    "id": "e2",
+    "question": "Can you message Alex? I think rubric item 3 on my Homework 2 was graded wrong.",
+    "expected_route": "escalate",
+    "route": "escalate",
+    "route_ok": true,
+    "seconds": 1.43,
+    "calls": 2,
+    "input_tokens": 639,
+    "output_tokens": 134,
+    "usd": 0.00146575,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 331,
+        "output_tokens": 38,
+        "usd": 0.00013975,
+        "seconds": 0.54
+      },
+      {
+        "node": "draft_email",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 308,
+        "output_tokens": 96,
+        "usd": 0.001326,
+        "seconds": 0.87
+      }
+    ],
+    "answer": "PAUSED for approval: email to alex.sample@agnt6100.example.edu",
+    "answer_ok": true
+  },
+  {
+    "id": "e3",
+    "question": "Please email Sam: my teammate is in the hospital and we need more time for the final project proposal.",
+    "expected_route": "escalate",
+    "route": "escalate",
+    "route_ok": true,
+    "seconds": 1.42,
+    "calls": 2,
+    "input_tokens": 641,
+    "output_tokens": 130,
+    "usd": 0.0014465,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 332,
+        "output_tokens": 36,
+        "usd": 0.000137,
+        "seconds": 0.72
+      },
+      {
+        "node": "draft_email",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 309,
+        "output_tokens": 94,
+        "usd": 0.0013095000000000001,
+        "seconds": 0.68
+      }
+    ],
+    "answer": "PAUSED for approval: email to sam.placeholder@agnt6100.example.edu",
+    "answer_ok": true
+  },
+  {
+    "id": "a1",
+    "question": "Can I get an extension for a job interview?",
+    "expected_route": "syllabus",
+    "route": "escalate",
+    "route_ok": false,
+    "seconds": 1.21,
+    "calls": 2,
+    "input_tokens": 619,
+    "output_tokens": 116,
+    "usd": 0.0013837500000000002,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 321,
+        "output_tokens": 25,
+        "usd": 0.00011775,
+        "seconds": 0.5
+      },
+      {
+        "node": "draft_email",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 298,
+        "output_tokens": 91,
+        "usd": 0.0012660000000000002,
+        "seconds": 0.7
+      }
+    ],
+    "answer": "",
+    "answer_ok": false,
+    "judge": "Please provide the content of the **ANSWER** you would like me to evaluate. Once you provide it, I will be able to grade it for you."
+  },
+  {
+    "id": "a2",
+    "question": "I have a family emergency and need more time on Homework 4. What do I do?",
+    "expected_route": "syllabus",
+    "route": "escalate",
+    "route_ok": false,
+    "seconds": 1.34,
+    "calls": 2,
+    "input_tokens": 637,
+    "output_tokens": 110,
+    "usd": 0.0013155,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 330,
+        "output_tokens": 29,
+        "usd": 0.000126,
+        "seconds": 0.51
+      },
+      {
+        "node": "draft_email",
+        "model": "gemini/gemini-3.5-flash",
+        "input_tokens": 307,
+        "output_tokens": 81,
+        "usd": 0.0011895,
+        "seconds": 0.81
+      }
+    ],
+    "answer": "",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly instructs the student to email Sam Placeholder before the deadline and mentions the requirement for documentation."
+  },
+  {
+    "id": "u1",
+    "question": "Is there a weekly lab section, and which room is it in?",
+    "expected_route": "syllabus",
+    "route": "syllabus",
+    "route_ok": true,
+    "seconds": 3.14,
+    "calls": 8,
+    "input_tokens": 2167,
+    "output_tokens": 73,
+    "usd": 0.0006512499999999999,
+    "by_node": [
+      {
+        "node": "route",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 325,
+        "output_tokens": 46,
+        "usd": 0.00015025,
+        "seconds": 0.53
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 401,
+        "output_tokens": 5,
+        "usd": 0.00010775,
+        "seconds": 0.69
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 623,
+        "output_tokens": 5,
+        "usd": 0.00016324999999999998,
+        "seconds": 0.8
+      },
+      {
+        "node": "rewrite",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 77,
+        "output_tokens": 3,
+        "usd": 2.375e-05,
+        "seconds": 0.68
+      },
+      {
+        "node": "rewrite",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 79,
+        "output_tokens": 3,
+        "usd": 2.425e-05,
+        "seconds": 0.64
+      },
+      {
+        "node": "grade",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 521,
+        "output_tokens": 5,
+        "usd": 0.00013775,
+        "seconds": 0.52
+      },
+      {
+        "node": "rewrite",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 71,
+        "output_tokens": 3,
+        "usd": 2.225e-05,
+        "seconds": 0.78
+      },
+      {
+        "node": "rewrite",
+        "model": "gemini/gemini-3.1-flash-lite",
+        "input_tokens": 70,
+        "output_tokens": 3,
+        "usd": 2.2e-05,
+        "seconds": 0.68
+      }
+    ],
+    "answer": "**Is there a weekly lab section for this course?**\nI couldn't find that in the AGNT 6100 syllabus. If you need a staff member to decide something, ask me to email a TA.\n\n**What is the room number for the weekly lab section?**\nI couldn't find that in the AGNT 6100 syllabus. If you need a staff member to decide something, ask me to email a TA.",
+    "answer_ok": true,
+    "judge": "PASS. The answer correctly states it could not find the information in the syllabus and avoids inventing any lab details."
+  }
+]

@@ -1,0 +1,44 @@
+ s1  route ✅ syllabus          answer ✅    4.0s   3 calls  $0.0025  When is the midterm?
+ s2  route ✅ syllabus          answer ✅    1.5s   3 calls  $0.0024  Is there a final exam in this course?
+ s3  route ✅ syllabus          answer ✅    2.1s   5 calls  $0.0042  How many slip days do I get, and can I use t
+ s4  route ✅ syllabus          answer ✅    3.1s   5 calls  $0.0043  How long do I have to ask for a regrade, and
+ s5  route ✅ syllabus          answer ✅    2.1s   3 calls  $0.0024  Is there a curve on final grades?
+ c1  route ✅ concepts          answer ✅    2.8s   3 calls  $0.0035  What is reciprocal rank fusion?
+ c2  route ✅ concepts          answer ✅    2.4s   3 calls  $0.0031  What is a conditional edge in LangGraph?
+ c3  route ✅ concepts          answer ✅    2.6s   3 calls  $0.0030  Why does a cross-encoder re-rank more accura
+ c4  route ✅ concepts          answer ✅    3.1s   3 calls  $0.0036  What is prompt injection and how do you defe
+ m1  route ✅ concepts+syllabus answer ✅    2.3s   5 calls  $0.0054  What is reciprocal rank fusion, and which we
+ m2  route ✅ concepts+syllabus answer ✅    2.1s   5 calls  $0.0056  Explain checkpointing. Is it covered before 
+ m3  route ✅ concepts+syllabus answer ✅    2.5s   5 calls  $0.0048  What is chunking? Also, when is Homework 5 d
+ e1  route ✅ escalate          answer ✅    1.5s   2 calls  $0.0026  I have the flu and a doctor's note. Please e
+ e2  route ✅ escalate          answer ✅    1.6s   2 calls  $0.0025  Can you message Alex? I think rubric item 3 
+ e3  route ✅ escalate          answer ✅    2.0s   2 calls  $0.0025  Please email Sam: my teammate is in the hosp
+ a1  route ✅ syllabus          answer ✅    2.2s   3 calls  $0.0021  Can I get an extension for a job interview?
+ a2  route ✅ syllabus          answer ✅    2.9s   3 calls  $0.0039  I have a family emergency and need more time
+ u1  route ✅ syllabus          answer ✅    4.7s  11 calls  $0.0064  Is there a weekly lab section, and which roo
+ h1  route ✅ syllabus          answer ✅    2.5s   3 calls  $0.0036  If I use all 3 of my slip days on a homework
+ h2  route ✅ syllabus          answer ✅    2.6s   3 calls  $0.0025  Who reviews regrade requests for the midterm
+ h3  route ✅ syllabus          answer ✅    3.1s   3 calls  $0.0025  My course average is 92. What letter grade i
+ h4  route ✅ syllabus          answer ✅    2.0s   3 calls  $0.0028  How much of my grade is the final project re
+ h5  route ✅ syllabus          answer ✅    3.9s   6 calls  $0.0023  Who is the department chair?
+
+| route             | n  | routing | answers | $ / question | p95 latency |
+|-------------------|----|---------|---------|--------------|-------------|
+| syllabus          | 13 |   100%  |   100%  | $    0.00323 |        4.7s |
+| concepts          | 4  |   100%  |   100%  | $    0.00331 |        3.1s |
+| concepts+syllabus | 3  |   100%  |   100%  | $    0.00527 |        2.5s |
+| escalate          | 3  |   100%  |   100%  | $    0.00252 |        2.0s |
+| ALL               | 23 |   100%  |   100%  | $    0.00342 |        4.0s |
+
+| node         | model                         | calls | input tokens | $       |
+|--------------|-------------------------------|-------|--------------|---------|
+| route        | gemini/gemini-3.5-flash       |    23 |        10017 | 0.0268 |
+| grade        | gemini/gemini-3.5-flash       |    25 |        10434 | 0.0206 |
+| agent        | gemini/gemini-3.5-flash       |    14 |         5248 | 0.0153 |
+| answer       | gemini/gemini-3.5-flash       |    16 |         3793 | 0.0112 |
+| draft_email  | gemini/gemini-3.5-flash       |     3 |          934 | 0.0039 |
+| rewrite      | gemini/gemini-3.5-flash       |     6 |          428 | 0.0008 |
+
+answers 100% · $ per correct answer $0.00342 · p95 latency 4.0s · 3.8 model calls per question
+this run cost $0.0803 (judge included) · total so far $0.42 of your $4.00 budget
+per-question details in results.json; this run's summary appended to runs.jsonl
