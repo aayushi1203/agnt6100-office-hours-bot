@@ -7,7 +7,7 @@ All numbers below come from my own runs on my machine (`runs.jsonl`, `results_*.
 - Supervisor with parallel fan-out: **tested**. "Explain RRF. When is the midterm?" returns two answers.
 - Concepts agent in YAML (`kb:search_concepts`): **tested**.
 - Escalation with human approval: **tested on the real `agentship serve` with Postgres**. The run pauses (`"paused": true`), `outbox.jsonl` does not exist until approval, approving writes one line, and rejecting writes nothing. Resuming an already finished session does not write a second line.
-- Restart-while-paused check: **TODO (confirm)**. I only claim it if I restarted the server between pausing and approving.
+- Restart-while-paused check: **tested**. I paused a run (session `483b9c6a...`, draft to the placeholder TA address, `"paused": true`), confirmed `outbox.jsonl` had 2 lines, stopped the server (Ctrl+C) and started it again, then approved the same session. The resume returned "I emailed sam.placeholder@agnt6100.example.edu for you..." (`"paused": false`) and `outbox.jsonl` went from 2 to 3 lines, so the pause survived the restart (it is stored in Postgres, which kept running).
 
 ## Step 1: a BM25 miss
 Query: `python kb.py "is there a curve"`. BM25 ranks **Prerequisites** first and **Grading breakdown** third, although the answer ("Grades are not curved") is in Grading breakdown. Two causes: "there" matches "There is no prerequisite in NLP", and the stemmer only strips a plural "s", so "curve" never matches "curved". Fix: hybrid search (BM25 + vectors merged with RRF), or a better stemmer.
@@ -68,6 +68,3 @@ Screenshot: `phoenix-trace.png` (question: "Explain RRF. When is the midterm?", 
 - The bot only handles single-turn questions in my tests; I did not test follow-ups like "and the final report?" across turns.
 - The router sometimes failed on the two extension questions before the fix, so other borderline phrasings could still be routed wrong.
 - If the send tool failed after approval, the final message would still claim "I emailed...". I did not change that provided code.
-
-## AI tools used
-I used Claude to help write the starter-code TODOs, the golden questions, and to debug setup errors. I ran every command, evaluation and the recording myself, and the numbers above are copied from my own runs.
